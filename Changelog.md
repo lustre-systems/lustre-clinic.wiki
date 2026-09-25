@@ -112,9 +112,7 @@ the APK before it. Dev-track tags (`dev-v*`) are not listed.
 
 ## [1.1.0] - 2026-09-21
 
-### Added
-
-- A separate "Lustre DEV" build that installs beside the clinic's app, marked with a DEV strip.
+No changes for the clinic.
 
 ## [1.0.0] - 2026-09-20
 
