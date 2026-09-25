@@ -1,6 +1,37 @@
 What changed for the clinic in each release. Versions match the release tags
-(`vX.Y.Z`). A minor version is a new APK. A patch is an over-the-air update to
-the APK before it. Dev-track tags (`dev-v*`) are not listed.
+(`vX.Y.Z`). A patch is an over-the-air update that applies the next time the
+app opens. A minor version is a new APK, or an over-the-air update the phones
+download and restart into straight away. Dev-track tags (`dev-v*`) are not
+listed.
+
+## [1.6.0] - 2026-09-26
+
+### Added
+
+- Searching for a patient who isn't registered offers to register the typed name or number.
+- A booking can be marked as needing lab work. The day shows "Lab pending" until it's marked back, and its reminder warns while the lab work isn't back.
+- The clinic chooses in Settings whether a patient's age and gender are required.
+- When the doctor finishes a visit, the app asks whether to edit its procedures before sending the patient to the desk.
+- Tapping the Next-up card opens the appointment, with cancel, no-show and reschedule.
+- The day warns when the phone is blocking the app's notifications, with a button to the app's Android settings.
+- A bigger update shows a download screen and restarts the app by itself, instead of waiting for the app to be closed and opened again.
+
+### Changed
+
+- What an old patient owes no longer needs a cutoff date and branch set first. It's dated on the day they're registered.
+
+### Removed
+
+- Previous procedures can no longer be added from the patient editor or when registering an old patient. Past work is entered as an old visit from the patient record, at any time.
+- The "Old patients" cutoff date and branch in Settings → Clinic.
+
+### Fixed
+
+- A price changed while booking or rescheduling is kept, and billed at check-in, instead of going back to the catalogue price.
+- Patients saved with an age of 0 now have no age.
+- Each "Report a problem" now reaches the operator as its own alert, not only the first one.
+- A phone whose clock is wrong still gets check-in and "coming to the desk" notifications, and its timers, wait counters and today's date follow the clinic's clock.
+- A backup that is cut off or fails its check is never kept as a good copy.
 
 ## [1.5.1] - 2026-09-24
 
@@ -125,7 +156,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.4.0...v1.4.1
