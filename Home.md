@@ -5,12 +5,20 @@
   </picture>
 </p>
 
-<p align="center"><em>The same workflow as the paper book, with fewer things missed.</em></p>
+<p align="center"><b>The front desk of a dental practice, on the clinic's own computer.</b></p>
 
-Lustre runs the front desk of one dental practice: appointments, patient records,
-payments and reminders. The secretary and the doctor each use an Android phone.
-The phones talk to a small server in the clinic over Tailscale, and nothing else
-can reach it.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/day.png" alt="The day view" width="180">
+  <img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/record.png" alt="A patient record" width="180">
+  <img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/money.png" alt="Finances" width="180">
+  <img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/patients.png" alt="Patients" width="180">
+</p>
+
+Lustre replaces the paper appointment book and the unwatched WhatsApp number.
+It handles bookings, check-in, payments, patient history and reminders. The
+secretary and the doctor use it on Android phones. Each clinic runs its own
+server and database on a computer it owns, and the same build works for any
+clinic: prices, procedures, branches and opening hours are data, not code.
 
 ## Start here
 
@@ -18,7 +26,8 @@ can reach it.
 | --- | --- |
 | Understand what it does and who it is for | [PRODUCT.md](https://github.com/Youssef-codin/lustre-clinic/blob/main/PRODUCT.md) |
 | Run it on my machine | [README → Running it](https://github.com/Youssef-codin/lustre-clinic/blob/main/README.md#running-it) |
-| Set up or change the clinic server | [infra/README.md](https://github.com/Youssef-codin/lustre-clinic/blob/main/infra/README.md) |
+| Set up or change a clinic server | [infra/README.md](https://github.com/Youssef-codin/lustre-clinic/blob/main/infra/README.md) |
+| Add another clinic | [infra/README.md → Adding a clinic](https://github.com/Youssef-codin/lustre-clinic/blob/main/infra/README.md#adding-a-clinic) |
 | Ship an APK or an over-the-air update | [infra/RELEASING.md](https://github.com/Youssef-codin/lustre-clinic/blob/main/infra/RELEASING.md) |
 | Know what a `bun` script touches | [infra/README.md → Scripts](https://github.com/Youssef-codin/lustre-clinic/blob/main/infra/README.md#scripts) |
 | Back up, restore, or connect Google Drive | [README → Backups](https://github.com/Youssef-codin/lustre-clinic/blob/main/README.md#backups) |
@@ -29,7 +38,7 @@ can reach it.
 
 ```
   Secretary's phone ─┐
-                     ├── Tailscale ──▶  Clinic PC
+                     ├── Tailscale ──▶  Clinic computer   (one per clinic)
   Doctor's phone ────┘                  ├── prod stack  :3000  (Bun + tRPC, Postgres 17)
                                         ├── dev stack   :3001
                                         └── nightly backup ──▶ doctor's Google Drive (encrypted)
@@ -41,39 +50,49 @@ can reach it.
 | `packages/server` | Bun + tRPC server over Postgres 17 (Drizzle on postgres.js) |
 | `packages/shared` | `ERROR_CODE`, domain enums and constants: the hand-written contract |
 
-Request and response types are never written by hand. They come from the inferred
-`AppRouter` type, which the app imports from the server.
+## A day at the desk
 
-## The rules that hold everything up
-
-- **No cloud, no logins.** Being on the tailnet is the whole authorization model.
-- **The app never sends messages.** It opens WhatsApp with the text filled in; a person sends it.
-- **No double-booking.** Postgres refuses overlapping appointments with an `EXCLUDE USING gist` constraint.
-- **Money is integer piastres** (100 = 1 EGP). Formatting happens only on screen.
-- **Prices are recorded as of the visit.** Changing a price never rewrites history.
-- **Nothing happens on a timer.** No automatic no-shows; the secretary resolves missed appointments.
-- **Patient data stays on its screen.** Logs and alerts carry IDs and error codes only.
-- **Offline is expected.** Today and tomorrow stay readable from cache, and a booking is never shown as saved when it wasn't.
-
-## Day to day
-
-```sh
-bun dev          # server on :3000
-bun app:go       # Expo bundler, then scan the QR code in Expo Go
-bun lint && bun typecheck && bun test   # all must pass before a task is done
-bun ship         # OTA update to prod, then publish it on the server
-```
-
-The test suite truncates every table between tests, so it only runs against a
-database whose name ends in `_test`. See
-[README → The test database](https://github.com/Youssef-codin/lustre-clinic/blob/main/README.md#the-test-database).
-
-## Deliberately not built
-
-Patient self-booking, automated messaging, printing, web or desktop access,
-multiple practitioners, clinical records or imaging, insurance, and logins.
-If a change needs one of these, check [PRODUCT.md](https://github.com/Youssef-codin/lustre-clinic/blob/main/PRODUCT.md) and the PRD first.
+<table>
+<tr>
+<td width="200"><img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/day.png" alt="The day view" width="200"></td>
+<td>
+<h3>The day</h3>
+Who is at the desk to pay, who is in the chair, who is waiting and who is next,
+in the order the secretary deals with them. One tap checks a patient in.
+Double-booking can't happen: Postgres refuses an overlapping appointment before
+the app ever sees it.
+</td>
+</tr>
+<tr>
+<td><img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/record.png" alt="A patient record" width="200"></td>
+<td>
+<h3>The patient</h3>
+Every visit, what was done and what is still owed, carried from visit to visit.
+WhatsApp and a call are one tap away. The app writes the message, and a person
+sends it from their own WhatsApp. Lustre never sends anything by itself.
+</td>
+</tr>
+<tr>
+<td><img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/money.png" alt="Finances" width="200"></td>
+<td>
+<h3>The money</h3>
+Charged against collected for today, the week, the month or the year, and who
+owes what. The doctor can see the takings without reading the book. Paying part
+of a bill is normal, so the app never shows a balance as an error.
+</td>
+</tr>
+<tr>
+<td><img src="https://raw.githubusercontent.com/Youssef-codin/lustre-clinic/main/.github/assets/screenshots/connect.png" alt="Connecting to a clinic" width="200"></td>
+<td>
+<h3>Any clinic</h3>
+Setting up a phone means giving it the clinic computer's address. There are no
+accounts and no logins: being on the clinic's private network is the access
+control. With no server to hand, demo mode runs a made-up clinic on the phone
+alone.
+</td>
+</tr>
+</table>
 
 ---
 
-<sub>Planning lives on [Notion](https://app.notion.com/p/3b7541c6b44181d8a6aee73ec9b34dcc): the PRD (what and why) and the spec (how).</sub>
+<sub>Planning lives on [Notion](https://app.notion.com/p/3b7541c6b44181d8a6aee73ec9b34dcc): the PRD (what and why) and the spec (how). Screenshots are from seeded demo data.</sub>
