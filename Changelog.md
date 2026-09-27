@@ -4,6 +4,29 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.6.2] - 2026-09-27
+
+### Added
+
+- Swiping left or right on the calendar moves to the next or previous month, the same way the arrows do, in Arabic as well as English.
+- Reminder messages can name the appointment's branch (`{{branch}}`) and quote its reference (`{{ref}}`).
+
+### Changed
+
+- The appointment sheet is redesigned: the patient's number instead of the booking code, a lab panel with a Mark lab arrived button, and big Reschedule, No-show and Cancel buttons.
+- More icons across the app: payment methods, action buttons, menu items and empty screens. Lab work still out is a small flask on the day list.
+- Less repeated text: fewer hints and notes in booking, payments, settings and setup, and visit totals show once.
+
+### Fixed
+
+- In Arabic, the screens, sheets, toasts and messages that still showed English are now in Arabic, and so is the daily reminders notification.
+- In Arabic, phone numbers keep the + in front, lines that start with a patient's name or a procedure read right to left, and "before this" and "after this" point the right way.
+- Counts in Arabic read correctly: "4 أيام", not "4 يوم".
+- The language setting's note says what it changes. It no longer mentions printed receipts or a per-patient language.
+- Reminder messages built from the Settings chips reached patients with `{name}`, `{time}` and the like still in them. The chips now insert tokens the reminder fills in, messages already saved the old way are filled in too, and the preview shows exactly what the patient will get.
+- The closed-day message points to Settings → Working hours, the screen's real name.
+- The Lustre logo in the Settings header no longer reads backwards in Arabic.
+
 ## [1.6.1] - 2026-09-26
 
 ### Changed
@@ -162,7 +185,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.5.0...v1.5.1
