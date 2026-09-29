@@ -4,6 +4,20 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.7.1] - 2026-09-29
+
+### Changed
+
+- When saving a patient fails, the message saying why stays pinned to the top of the screen while you scroll down to Save, instead of scrolling away.
+- The Patients list now shows every patient, not only the 25 newest: more load as you scroll down, and searches go past 25 results the same way. If the next batch can't load, the patients already shown stay on screen with a Try again button.
+- The calendar slides between months. The month follows your finger as you swipe, then the next or previous month slides in from the side you swiped toward; a short swipe springs back to the month you were on. The arrows use the same slide, and in Arabic it goes the way the arrows point.
+- Settings → Reminders sets "Remind before" in days (1 day, 2 days, up to 7) instead of hours. A setting made in hours shows as the nearest day.
+
+### Fixed
+
+- The secretary can now correct a patient's ref (for example an old card typed as 719 that should be 713). Before, only the doctor could. Every correction is still recorded with the role that made it.
+- At the "Notify me at" time the daily reminder now brings up everyone who needs a reminder today, all at once. It used to leave out the patients whose reminder wasn't due yet, so a 5 pm notify time with evening patients tomorrow first went off at 8 pm, and each repeat added one more. Before the notify time, the list still shows only the reminders already due.
+
 ## [1.7.0] - 2026-09-27
 
 ### Added
@@ -208,7 +222,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.1...v1.6.2
