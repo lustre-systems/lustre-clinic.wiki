@@ -4,6 +4,22 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.7.2] - 2026-10-01
+
+### Added
+
+- A power cut no longer takes the schedule with it. While the clinic computer is reachable, each phone keeps a copy of today's and tomorrow's appointments, updated every 10 minutes and a few seconds after any booking change. When the connection drops, the "No connection to the clinic" screen shows that copy under Try again: time, patient, phone number, what they're booked for and their status, marked with when it was saved. It is read only. Nothing can be booked or changed from it, and anything booked after it was saved isn't on it. It stays on the phone even if the app is closed or the phone restarts.
+
+### Changed
+
+- The Lustre logo in the app is the approved new one: the L has a small cut in its foot, the letters are redrawn, and the welcome screen's logo reads CLINICS. The app icon is unchanged.
+
+### Fixed
+
+- The doctor's day on any date but today showed every appointment as Booked, even ones that were done, cancelled or no-show. Each row now shows what actually happened.
+- On the day view, the doctor's rows and the desk's rows for a past day show their status as a small coloured badge, the same one the patient's record uses, instead of a plain word.
+- An appointment's status now uses the same words on every screen. A finished visit says Done in the patient's history too (it said Came), and the desk's chip says At the desk and In the chair in full. A checked-in patient on the saved offline schedule says Checked in, since that copy can't tell who is in the chair.
+
 ## [1.7.1] - 2026-09-29
 
 ### Changed
@@ -222,7 +238,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.2...HEAD
+[1.7.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.6.2...v1.6.3
