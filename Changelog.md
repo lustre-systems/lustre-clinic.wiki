@@ -4,6 +4,13 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.10.0] - 2026-10-22
+
+- A new "Last done" button (the clock with a turning arrow) at the top centre of the day view lists what was done on this phone, newest first: bookings, moves, cancellations, no-shows, check-ins, finished visits, saved procedures, payments, patients added or edited and old visits. It is on every phone, the doctor's included. Right after each save, and when the day view opens with something new, the button briefly spells out the last thing done, for example "Arrived Nour". Tapping a line opens that booking, visit or patient. Only saves that went through are listed. The list stays on the phone, holding the last 30 actions from the past 7 days.
+- The Money tab is now Stats, and only the admin's phone has it. It charts profit, revenue, cost or new patients over the last days, weeks, months or years, shows profit split by branch, and how people paid. The secretary's "Who owe" list moved to the Patients tab: the list can be shown as Recent, Alphabetical or Who owes, and Who owes shows the total owed, largest balance first, and can be searched. Profit is revenue less what each procedure costs the clinic, which the admin sets per procedure in Settings → Procedures; visits recorded before a cost was set count as costing nothing.
+- Cancelled appointments no longer show on the day view, for the desk or the doctor, so the day only lists appointments that are actually happening. Their slot shows as free and can be booked. They are still listed on the patient's record.
+- When editing a visit, the doctor can choose a next procedure (and its tooth): what the patient should have done next time. If the patient already has a booking coming up, it's added to the earliest one. If not, the next time the desk books them the booking opens with it already filled in.
+
 ## [1.9.0] - 2026-10-10
 
 - The reminder alarm's Snooze is now "Done for today": it stops the alarm for the rest of the day on both desk phones, even with the app closed, and it starts again tomorrow. The Reminders tab has the same button, and "Turn back on" if it was pressed by mistake.
@@ -252,7 +259,9 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.9.1...v1.10.0
+[1.9.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.7.2...v1.8.0
