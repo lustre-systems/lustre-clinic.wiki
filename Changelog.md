@@ -4,6 +4,16 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.11.0] - 2026-11-02
+
+- A clinic kept on one phone backs itself up to Google Drive. Settings → Backups links the phone's Google account; a copy then goes to a hidden folder in it once a day when the clinic has changed, and the last 14 are kept. The same screen has Back up now, restores any backup, deletes them all, and unlinks. The card at the top of Settings shows the backup status, and a warning over the day and in Settings says when backups are off, need a new sign-in, or are behind. On a new phone or after reinstalling, "Restore from Google Drive" on the "Connect to the clinic" screen brings the newest one back. The backups do not show in Drive and can only be restored from the app. This needs the new APK.
+
+- A clinic kept on one phone now saves into a database on the phone instead of rewriting one big file on every change, so saving stays quick as the clinic grows. A phone already using it moves over by itself the next time the app opens, with nothing to do.
+
+- A booking made after the clocks go back, for the last hour of the day they changed, now gets a reference with that day's date instead of the next day's.
+
+- The "Last done" button moved from the top centre of the day view to just before the date.
+
 ## [1.10.2] - 2026-10-31
 
 - The WhatsApp button on a patient's record now asks whether to open WhatsApp or WhatsApp Business, instead of choosing from the branch. If the one you pick can't open, the app says so.
@@ -269,7 +279,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.2...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.1...v1.10.2
 [1.10.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.9.1...v1.10.0
