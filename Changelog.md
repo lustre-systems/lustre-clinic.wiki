@@ -4,6 +4,14 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.12.0] - 2026-11-30
+
+- Every patient now belongs to a branch. Existing patients were given the branch of their latest visit, or of their latest booking if they never came in; patients with no appointments at all show "No branch". A new patient starts on the branch the clinic is working at today, and the branch can be changed on Edit patient. The branch shows under the patient's name on their record. A clinic with only one branch never sees any of this: new patients go on that branch by themselves.
+
+- The Patients list can be filtered by branch (including "No branch") and by procedure, for example to find everyone still carrying the placeholder procedure from the migration. Both filters work together with the search.
+
+- The tooth picker shows every tooth again. The lower right teeth were cut off below the list and could only be reached by searching for them.
+
 ## [1.11.0] - 2026-11-02
 
 - A clinic kept on one phone backs itself up to Google Drive. Settings → Backups links the phone's Google account; a copy then goes to a hidden folder in it once a day when the clinic has changed, and the last 14 are kept. The same screen has Back up now, restores any backup, deletes them all, and unlinks. The card at the top of Settings shows the backup status, and a warning over the day and in Settings says when backups are off, need a new sign-in, or are behind. On a new phone or after reinstalling, "Restore from Google Drive" on the "Connect to the clinic" screen brings the newest one back. The backups do not show in Drive and can only be restored from the app. This needs the new APK.
@@ -279,7 +287,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.1...v1.10.2
 [1.10.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.0...v1.10.1
