@@ -4,6 +4,10 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.13.1] - 2026-12-18
+
+- "Use this phone only" and restoring from Google Drive work again. In 1.13.0 they did nothing on a phone, and the clinic already on it was not touched.
+
 ## [1.13.0] - 2026-12-18
 
 - New patient has a "Let the patient fill this in" button. The desk hands the phone over, and the patient answers one question per screen, in Arabic or English: name, phone, age, gender and the clinic's questions, skipping any they like. While the patient has the phone, the tab bar is hidden and the back button does nothing. To get the phone back, the desk presses and holds the button at the bottom of the thank-you screen, or the small lock at the top while a question is still open. Then the desk checks every answer, sees which ones were skipped, and is warned if the phone number is already on file (update that record, or save as new). Nothing is saved until Save. A patient's record whose clinic questions have gaps offers the same button, and asks only the missing questions.
@@ -310,7 +314,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.13.1...HEAD
+[1.13.1]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.13.0...v1.13.1
 [1.13.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.2...v1.11.0
