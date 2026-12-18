@@ -4,6 +4,29 @@ app opens. A minor version is a new APK, or an over-the-air update the phones
 download and restart into straight away. Dev-track tags (`dev-v*`) are not
 listed.
 
+## [1.13.0] - 2026-12-18
+
+- New patient has a "Let the patient fill this in" button. The desk hands the phone over, and the patient answers one question per screen, in Arabic or English: name, phone, age, gender and the clinic's questions, skipping any they like. While the patient has the phone, the tab bar is hidden and the back button does nothing. To get the phone back, the desk presses and holds the button at the bottom of the thank-you screen, or the small lock at the top while a question is still open. Then the desk checks every answer, sees which ones were skipped, and is warned if the phone number is already on file (update that record, or save as new). Nothing is saved until Save. A patient's record whose clinic questions have gaps offers the same button, and asks only the missing questions.
+
+- The "Scan your role code" screen now has a "Change server address" button, and the back button goes there too, so a phone that joined the wrong server is no longer stuck. A phone whose role was withdrawn stays refused if it reconnects to the same clinic.
+
+- Settings has a new FAQ under Help: short answers to everyday questions, like booking a walk-in, partial payments, lab work and reminders. It opens on the questions for this phone's role (doctor or secretary), can show everyone's, and has a search that works in English and Arabic.
+
+- The clinic server can now hold a license. Once licensing is switched on for a clinic, a server without a license refuses the app until one is applied, and after it ends the clinic becomes view-only: records, search and export keep working, but booking, check-in, payments and edits are refused until it is extended. Nothing is ever deleted or hidden. Licensing stays off for every clinic until it is turned on.
+- After an update, the app opens once with a short "What's new" walkthrough of what changed for this phone's role, with a link to the matching FAQ answer. It can be opened again from Settings › Help › What's new. A new install doesn't show it.
+
+- When the clinic's license is needed, the doctor's and admin's phones show "Activate the clinic's license", where they scan the license code or type the key. A wrong, ended or older key says exactly what is wrong with it. The desk's phone shows "Waiting for the doctor" and opens the app by itself once it is activated. A phone too old for the clinic's server is asked to update before anything else; this check applies even while licensing is off, so the minimum version can be raised before licensing is switched on. Apart from that, none of this shows while licensing is off, or on a clinic kept on one phone.
+
+- In the 30 days before the license ends, the Day screen shows how many days are left, with Extend on the doctor's and admin's phones. Once it has ended the app is view-only: booking, check-in, payment and edit buttons are greyed and say why when tapped, while opening records, search and export keep working. Settings → License shows the end date, the clinic ID to quote when asking for a code, and the history, and takes a new code by scan or key.
+
+- Stats has a Cost card that leads with the total, shows one bar split by cost, and lists procedure costs and each expense category with its amount and share, with "Add expense" to enter the lab bill (or rent, salaries, any category the clinic adds) for a month: category, month, amount, an optional branch and a note. Two bills in the same category and month are fine. Expenses are never deleted, only deactivated. They come off the profit in This month, This year and All time; Today and This week leave them out and say so, because a monthly bill can't be split into days. An expense tagged to a branch counts for that branch; one without a branch stays a separate "Clinic-wide" line and is not split. Categories can be deleted from the form (Edit next to Category): a deleted one leaves the list but stays on the expenses already filed under it, and its name can be used again. The demo clinic comes with six months of rent, salaries, supplies and lab bills, including this month's, so its Cost card and branch figures show expenses straight away.
+
+- A clinic kept on one phone no longer skips its next Google Drive backup if the app is closed while a backup is uploading, and opening another clinic during an upload no longer leaves the old clinic's copy looking like the newest backup.
+
+- Stats' Branches card shows each branch's bar side by side for every day, week, month or year, each starting from zero, with a scale. Clinic-wide costs hang below the line, and a branch that lost money dips below it. Under the chart, a list that adds up: each branch's profit, working days and profit per working day, then the Clinic-wide costs, then the total. Tap a bar and the list shows that point. The card follows whichever figure is picked above (profit, revenue or cost) and works with any number of branches. The FAQ has two new answers, on adding an expense and comparing branches, and What's new on the doctor's phone shows them.
+
+- A clinic kept on one phone is now encrypted, on the phone and in its Google Drive backups, and has a recovery code that opens both. A banner on the Day screen and in Settings asks the doctor to write the code down, then to type one group of it back to check it was copied right. It stays until they do. Settings › Recovery code shows it again after the phone's own PIN or fingerprint. Restoring a backup on a new phone asks for the code, and the new phone then keeps that same code. If a phone ever loses its key, the app asks for the code once and everything opens as before. Nothing is lost. The first launch after the update encrypts the clinic already on the phone, and older backups still restore.
+
 ## [1.12.0] - 2026-11-30
 
 - Every patient now belongs to a branch. Existing patients were given the branch of their latest visit, or of their latest booking if they never came in; patients with no appointments at all show "No branch". A new patient starts on the branch the clinic is working at today, and the branch can be changed on Edit patient. The branch shows under the patient's name on their record. A clinic with only one branch never sees any of this: new patients go on that branch by themselves.
@@ -287,7 +310,8 @@ The first release at the clinic.
 - Settings for working hours, branches, procedures and reminders.
 - Runs on the clinic's own server over Tailscale, with over-the-air updates.
 
-[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/Youssef-codin/lustre-clinic/compare/v1.10.1...v1.10.2
